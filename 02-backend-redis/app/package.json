@@ -1,0 +1,6 @@
+{
+  "name": "demo-redis-app",
+  "type": "module",
+  "scripts": { "dev": "node server.js" },
+  "dependencies": { "redis": "^4.7.0" }
+}

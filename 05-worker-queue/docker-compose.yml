@@ -1,0 +1,40 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: demo-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    image: node:20-alpine
+    container_name: demo-api
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    command: sh -c "npm i && node api.js"
+    environment:
+      REDIS_URL: redis://redis:6379
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    image: node:20-alpine
+    container_name: demo-worker
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    command: sh -c "npm i && node worker.js"
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy

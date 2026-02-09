@@ -1,0 +1,5 @@
+{
+  "name": "demo-queue",
+  "type": "module",
+  "dependencies": { "redis": "^4.7.0" }
+}

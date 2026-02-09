@@ -1,0 +1,6 @@
+{
+  "name": "demo-app",
+  "type": "module",
+  "scripts": { "dev": "node server.js" },
+  "dependencies": { "pg": "^8.11.5" }
+}

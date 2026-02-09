@@ -1,0 +1,5 @@
+services:
+  app:
+    container_name: demo-app-prod
+    build: .
+    image: demo/app:1.0

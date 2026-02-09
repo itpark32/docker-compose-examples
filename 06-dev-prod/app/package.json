@@ -1,0 +1,7 @@
+{
+  "name": "demo-dev-prod",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js"
+  }
+}

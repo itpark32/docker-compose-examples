@@ -1,0 +1,5 @@
+{
+  "name": "demo-api",
+  "type": "module",
+  "scripts": { "dev": "node server.js" }
+}
